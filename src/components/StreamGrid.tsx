@@ -1,14 +1,12 @@
-import type { Stream } from "../types/stream.ts"
-import { StreamCard } from "./StreamCard.tsx"
+import type { Stream } from "../types/stream.ts";
+import { StreamCard } from "./StreamCard.tsx";
 
 export function StreamGrid(props: { streams: Stream[] }) {
     return (
-        <ul>
+        <div>
             {props.streams.map(stream => (
-                <li key={stream.id}>
-                    <StreamCard stream={stream} />
-                </li>
+                <StreamCard key={stream.id} stream={stream} />
             ))}
-        </ul>
+        </div>
     );
 }
