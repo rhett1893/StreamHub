@@ -1,5 +1,4 @@
 
-import './App.css'
 import { useState } from "react";
 import { mockStreams } from './data/mockStreams.ts'
 import { StreamGrid } from './components/StreamGrid.tsx'
@@ -7,6 +6,7 @@ import { SearchBar } from './components/SearchBar.tsx'
 import { CategoryFilter } from './components/CategoryFilter.tsx'
 import { LiveFilter } from './components/LiveFilter.tsx'
 import { SortFilter } from './components/SortFilter.tsx'
+import { Badge } from './components/Badge.tsx';
 
 function App() {
     const [search, setSearch] = useState("");
@@ -66,6 +66,12 @@ function App() {
     <button type="button" onClick={handleReset}>
       Reset Filters
     </button>
+    <Badge variant='success'>LOGGED IN</Badge>
+    <Badge variant='neutral'>OFFLINE</Badge>
+    <Badge variant='danger'>ONLINE</Badge>
+    <div className="bg-red-500 text-white p-8 rounded-lg">
+        Tailwind Test
+    </div>
     <StreamGrid streams={filteredStreams} />
     <p> {resultString} </p>
     </>
