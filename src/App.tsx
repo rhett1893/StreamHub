@@ -6,7 +6,10 @@ import { SearchBar } from './components/SearchBar.tsx'
 import { CategoryFilter } from './components/CategoryFilter.tsx'
 import { LiveFilter } from './components/LiveFilter.tsx'
 import { SortFilter } from './components/SortFilter.tsx'
-import { Badge } from './components/Badge.tsx';
+import { Header } from './components/Header.tsx'
+import { PageContainer } from "./components/PageContainer.tsx"
+import { EmptyState } from "./components/EmptyState.tsx";
+
 
 function App() {
     const [search, setSearch] = useState("");
@@ -58,22 +61,44 @@ function App() {
 
   return (
     <>
-    <h1>StreamHub</h1>
-    <SearchBar search={search} onSearchChange={setSearch}/>
-    <CategoryFilter category={category} onCategoryChange={setCategory}/>
-    <LiveFilter liveOnly={liveOnly} onLiveOnlyChange={setLiveOnly}/>
-    <SortFilter sort={sort} onSortChange={setSort}/>
-    <button type="button" onClick={handleReset}>
-      Reset Filters
-    </button>
-    <Badge variant='success'>LOGGED IN</Badge>
-    <Badge variant='neutral'>OFFLINE</Badge>
-    <Badge variant='danger'>ONLINE</Badge>
-    <div className="bg-red-500 text-white p-8 rounded-lg">
-        Tailwind Test
-    </div>
-    <StreamGrid streams={filteredStreams} />
-    <p> {resultString} </p>
+    <Header />
+      <main>
+        <PageContainer>
+        
+        
+        <h1 className="text-2xl sm:text-2xl font-bold">Welcome to StreamHub, where you can see the all around the world from right where you are.</h1>
+        <p className="text-sm text-gray-600 mt-2">We are still figuring out exactly what this will shape up to be, but join us for the the journey!</p>
+        
+
+        <div className="flex flex-col sm:flex-row sm:flex-wrap sm:items-center sm:justify-between gap-4 my-6 border border-emerald-800 bg-emerald-950 text-green-100 rounded-xl px-6 py-4">
+          <SearchBar search={search} onSearchChange={setSearch}/>
+          <CategoryFilter category={category} onCategoryChange={setCategory}/>
+          <SortFilter sort={sort} onSortChange={setSort}/>
+          <LiveFilter liveOnly={liveOnly} onLiveOnlyChange={setLiveOnly}/>
+          <button
+              type="button"
+              onClick={handleReset}
+              className="rounded-lg border border-emerald-400 px-4 py-2 text-sm font-medium text-emerald-200 cursor-pointer transition-colors hover:bg-emerald-800 focus-visible:ring-2 focus-visible:ring-emerald-400"
+          >
+              Reset Filters
+          </button>
+        </div>
+        
+        <p> {resultString} </p>
+        
+        
+        {filteredStreams.length > 0 ? (
+          <StreamGrid streams={filteredStreams} />
+          ) : (
+          <EmptyState
+              title="No streams found"
+              description="Try adjusting your search or clearing your filters to discover more streams."
+              onReset={handleReset}
+          />
+        )}
+
+        </PageContainer>
+      </main>
     </>
   )
 }
